@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cahier des Charges — Studio Petit Martin</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #1a1a1a;
+    --dark: #2c2c2c;
+    --mid: #666;
+    --light: #999;
+    --xlight: #bbb;
+    --border: #e8e8e8;
+    --bg: #f7f7f5;
+    --white: #fff;
+    --section-line: #d8d8d8;
+    --accent: #1a1a1a;
+    --filled: #e8f0e8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    background: var(--bg);
+    color: var(--black);
+    min-height: 100vh;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 56px;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .topbar-studio {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--light);
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+  .topbar-doc {
+    font-size: 13px;
+    color: var(--mid);
+    font-weight: 300;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-track {
+    width: 140px;
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--black);
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+  .progress-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--light);
+    min-width: 32px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--mid);
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--black); color: var(--black); }
+  .btn-dark {
+    background: var(--black);
+    color: white;
+    border-color: var(--black);
+  }
+  .btn-dark:hover { background: #333; color: white; }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 64px 24px 0;
+  }
+  .hero-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--light);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero-title {
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--black);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--light);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+
+  /* ── CLIENT BLOCK ── */
+  .client-block {
+    max-width: 760px;
+    margin: 0 auto 56px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    overflow: hidden;
+  }
+  .client-field {
+    padding: 18px 22px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .client-field:nth-child(2n) { border-right: none; }
+  .client-field:nth-last-child(-n+2) { border-bottom: none; }
+  .client-field label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--xlight);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .client-field input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--black);
+    background: transparent;
+    padding: 0;
+  }
+  .client-field input::placeholder { color: var(--border); }
+
+  /* ── FORM ── */
+  .form-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+
+  /* ── SECTION ── */
+  .section-group {
+    margin-bottom: 48px;
+  }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--section-line);
+  }
+  .section-label-text {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--light);
+    font-weight: 400;
+  }
+  .section-line-right {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--xlight);
+  }
+
+  /* ── QUESTION ── */
+  .question-block {
+    margin-bottom: 32px;
+    padding: 24px 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .question-block:hover {
+    border-color: #d0d0d0;
+  }
+  .question-block.has-answer {
+    border-color: #c8d8c8;
+    background: #fdfffd;
+  }
+  .question-block:focus-within {
+    border-color: var(--black);
+    box-shadow: 0 0 0 3px rgba(26,26,26,0.04);
+  }
+
+  .question-top {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .question-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--xlight);
+    padding-top: 2px;
+    min-width: 28px;
+  }
+  .question-text {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--black);
+    line-height: 1.45;
+    flex: 1;
+  }
+  .question-hint {
+    font-size: 11px;
+    color: var(--light);
+    font-style: italic;
+    line-height: 1.5;
+    margin-top: 6px;
+    padding-left: 44px;
+    margin-bottom: 16px;
+  }
+
+  /* textarea */
+  .answer-area {
+    position: relative;
+    margin-left: 44px;
+  }
+  .answer-textarea {
+    width: 100%;
+    min-height: 72px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--black);
+    background: transparent;
+    resize: none;
+    outline: none;
+    line-height: 1.6;
+    transition: border-color 0.2s;
+    overflow: hidden;
+  }
+  .answer-textarea::placeholder { color: #d8d8d8; }
+  .answer-textarea:focus { border-color: var(--black); }
+
+  .answer-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+  }
+  .char-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--xlight);
+    transition: color 0.2s;
+  }
+  .char-count.active { color: var(--light); }
+
+  .done-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+    padding: 3px 0;
+  }
+  .done-check input[type="checkbox"] { display: none; }
+  .check-box {
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    font-size: 9px;
+    color: transparent;
+  }
+  .done-check.checked .check-box {
+    background: var(--black);
+    border-color: var(--black);
+    color: white;
+  }
+  .check-label {
+    font-size: 10px;
+    color: var(--xlight);
+    transition: color 0.15s;
+  }
+  .done-check.checked .check-label { color: var(--mid); }
+
+  /* ── CLOSING NOTE ── */
+  .closing {
+    max-width: 760px;
+    margin: 0 auto 32px;
+    padding: 0 24px;
+    text-align: center;
+  }
+  .closing p {
+    font-size: 12px;
+    color: var(--light);
+    font-style: italic;
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+  .closing-confidential {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--xlight);
+    text-transform: uppercase;
+  }
+
+  /* ── FLOATING SAVE ── */
+  .float-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 90;
+  }
+  .float-status {
+    font-size: 11px;
+    color: var(--light);
+    font-style: italic;
+  }
+  .float-status span { color: var(--black); font-style: normal; font-weight: 500; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    background: var(--black);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 12px;
+    opacity: 0;
+    transition: all 0.25s;
+    pointer-events: none;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── PRINT ── */
+  @media print {
+    .topbar, .float-bar, .done-check, .char-count, .answer-footer { display: none !important; }
+    .question-block { break-inside: avoid; border: none; border-bottom: 1px solid #eee; border-radius: 0; padding: 16px 0; }
+    body { background: white; }
+    .hero { padding-top: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-studio">Studio Petit Martin</span>
+    <span class="topbar-doc">Cahier des Charges</span>
+  </div>
+  <div class="topbar-right">
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-pct" id="progressPct">0%</span>
+    </div>
+    <button class="btn" onclick="exportPDF()">↓ PDF</button>
+    <button class="btn" onclick="exportJSON()">↓ Sauvegarder</button>
+    <button class="btn btn-dark" onclick="importTrigger()">↑ Charger</button>
+    <input type="file" id="importInput" accept=".json" style="display:none" onchange="importJSON(event)">
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Studio Petit Martin — Document Client</div>
+  <div class="hero-title">Cahier des Charges</div>
+  <div class="hero-sub">Demande initiale — Projet d'aménagement</div>
+</div>
+
+<!-- CLIENT -->
+<div class="client-block">
+  <div class="client-field">
+    <label>Client</label>
+    <input type="text" id="meta-client" placeholder="Nom du client ou de la société">
+  </div>
+  <div class="client-field">
+    <label>Date</label>
+    <input type="date" id="meta-date">
+  </div>
+  <div class="client-field">
+    <label>Projet</label>
+    <input type="text" id="meta-projet" placeholder="Nom ou description du projet">
+  </div>
+  <div class="client-field">
+    <label>Adresse du local</label>
+    <input type="text" id="meta-adresse" placeholder="Adresse">
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-wrap" id="formWrap"></div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <p>N'hésitez pas à ajouter tout autre élément qui vous semble important.<br>Nous sommes là pour vous accompagner et apportons notre expertise au fil du projet.</p>
+  <div class="closing-confidential">Document confidentiel — Propriété de Studio Petit Martin — Ne pas reproduire sans autorisation</div>
+</div>
+
+<!-- FLOAT BAR -->
+<div class="float-bar">
+  <div class="float-status" id="floatStatus">0 question sur 13 renseignée</div>
+  <div style="display:flex;gap:8px">
+    <button class="btn" onclick="resetAll()">Réinitialiser</button>
+    <button class="btn btn-dark" onclick="exportJSON()">Sauvegarder</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const QUESTIONS = [
+  {
+    section: "Concept & Identité",
+    items: [
+      {
+        id: "q1",
+        num: "01",
+        q: "Comment définiriez-vous votre concept ?",
+        hint: "ex. bar de quartier, brasserie, café, cantine, coworking… Ajoutez des adjectifs : chaleureux, brut, pop, traditionnel, italien…",
+        placeholder: "Décrivez votre vision, l'ambiance que vous souhaitez créer…"
+      },
+      {
+        id: "q2",
+        num: "02",
+        q: "Quels services et prestations allez-vous proposer ?",
+        hint: "ex. grande tireuse avec 20 pressions, billard, TV, musique en fond, studio photo, événements…",
+        placeholder: "Listez les services et équipements qui vous tiennent à cœur…"
+      },
+    ]
+  },
+  {
+    section: "Espace & Capacité",
+    items: [
+      {
+        id: "q3",
+        num: "03",
+        q: "Quel effectif souhaitez-vous accueillir ? Combien de places assises ?",
+        hint: "Le nombre maximal autorisé sera défini selon le type d'activité, la surface et la conception des sorties de secours.",
+        placeholder: "ex. 60 couverts, 80 personnes debout…"
+      },
+      {
+        id: "q4",
+        num: "04",
+        q: "Quel format de tables envisagez-vous ?",
+        hint: "ex. 60×60 cm, banquettes, tables hautes, espace canapé/fauteuils, grande tablée…",
+        placeholder: "Décrivez le mobilier et l'organisation de l'espace…"
+      },
+      {
+        id: "q5",
+        num: "05",
+        q: "Souhaitez-vous une terrasse ?",
+        hint: "À vérifier selon les possibilités du local et les règles d'urbanisme locales.",
+        placeholder: "Oui / Non — si oui, combien de personnes, quelle surface envisagée ?"
+      },
+    ]
+  },
+  {
+    section: "Exploitation & Personnel",
+    items: [
+      {
+        id: "q6",
+        num: "06",
+        q: "Combien de personnel envisagez-vous ?",
+        hint: "En salle, en cuisine, en bar… Indiquez le nombre par poste si vous le savez.",
+        placeholder: "ex. 2 serveurs, 1 cuisinier, 1 barman…"
+      },
+    ]
+  },
+  {
+    section: "Cuisine & Stockage",
+    items: [
+      {
+        id: "q7",
+        num: "07",
+        q: "Souhaitez-vous une cuisine ? De quelle taille ou quels équipements ?",
+        hint: "ex. cuisine de 20 m², 1 four mixte, 1 plonge, 1 plan de travail de 2 m, 2 frigos… Cela nous permettra d'estimer l'espace nécessaire.",
+        placeholder: "Décrivez les équipements souhaités ou la surface approximative…"
+      },
+      {
+        id: "q8",
+        num: "08",
+        q: "Quelle taille de réserve et que comptez-vous y stocker ?",
+        hint: "ex. stockage boissons, 3 étagères de 1 m, 3 frigos de 2 m de haut…",
+        placeholder: "ex. petite réserve sèche + 2 frigos de boissons…"
+      },
+      {
+        id: "q9",
+        num: "09",
+        q: "Avez-vous besoin d'une chambre froide ?",
+        hint: "ex. cellule de refroidissement, chambre froide positive/négative, dimensions souhaitées…",
+        placeholder: "Oui / Non — si oui, précisez le format et l'usage…"
+      },
+    ]
+  },
+  {
+    section: "Sanitaires & Acoustique",
+    items: [
+      {
+        id: "q10",
+        num: "10",
+        q: "Combien de WC souhaitez-vous ?",
+        hint: "À Strasbourg, une terrasse de plus de 25 personnes nécessite un sanitaire complet (WC homme + urinoir + WC femme + WC PMR avec SAS).",
+        placeholder: "ex. 2 WC mixtes, 1 WC PMR…"
+      },
+      {
+        id: "q11",
+        num: "11",
+        q: "Souhaitez-vous diffuser de la musique ?",
+        hint: "⚠ La diffusion de musique amplifiée est soumise à une étude d'impact sonore obligatoire avec limiteur de décibels. Correction acoustique intérieure ? Isolation acoustique ?",
+        placeholder: "Oui / Non — ambiance musicale douce ou concert live ? Isolation souhaitée ?"
+      },
+    ]
+  },
+  {
+    section: "Budget & Financement",
+    items: [
+      {
+        id: "q12",
+        num: "12",
+        q: "Quelle temporalité imaginez-vous pour votre projet ?",
+        hint: "Date d'ouverture projetée ? Pensez aux délais administratifs incompressibles et aux délais de conception.",
+        placeholder: "ex. ouverture souhaitée en septembre 2025…"
+      },
+      {
+        id: "q13",
+        num: "13",
+        q: "Quel budget souhaitez-vous attribuer au projet ?",
+        hint: "Budget travaux ? Inclut-il les honoraires d'architecte d'intérieur, les frais liés au local (fonds de commerce, notaire, agence…) ? Nous n'incluons généralement pas les faux frais d'activité (vaisselle, caisse, etc.).",
+        placeholder: "Indiquez le budget global et précisez ce qu'il inclut…"
+      },
+      {
+        id: "q14",
+        num: "14",
+        q: "Quel est le type de financement ?",
+        hint: "Fonds propres, crédit bancaire ? La société est-elle déjà créée ?",
+        placeholder: "ex. 60% fonds propres, 40% crédit bancaire — société en cours de création…"
+      },
+    ]
+  },
+];
+
+// State
+const state = {};
+QUESTIONS.forEach(sec => sec.items.forEach(item => {
+  state[item.id] = { answer: '', checked: false };
+}));
+
+function buildForm() {
+  const wrap = document.getElementById('formWrap');
+  QUESTIONS.forEach((sec, si) => {
+    const group = document.createElement('div');
+    group.className = 'section-group';
+
+    group.innerHTML = `
+      <div class="section-label">
+        <span class="section-label-text">${sec.section}</span>
+        <div class="section-line-right"></div>
+        <span class="section-count">${sec.items.length} question${sec.items.length > 1 ? 's' : ''}</span>
+      </div>
+    `;
+
+    sec.items.forEach(item => {
+      const block = document.createElement('div');
+      block.className = 'question-block';
+      block.id = 'block-' + item.id;
+      block.innerHTML = `
+        <div class="question-top">
+          <span class="question-num">${item.num}</span>
+          <span class="question-text">${item.q}</span>
+        </div>
+        <div class="question-hint">${item.hint}</div>
+        <div class="answer-area">
+          <textarea
+            class="answer-textarea"
+            id="ta-${item.id}"
+            placeholder="${item.placeholder}"
+            oninput="onInput('${item.id}', this)"
+          ></textarea>
+          <div class="answer-footer">
+            <span class="char-count" id="cc-${item.id}">0 caractère</span>
+            <label class="done-check" id="dc-${item.id}" onclick="toggleCheck('${item.id}')">
+              <input type="checkbox">
+              <span class="check-box">✓</span>
+              <span class="check-label">Renseigné</span>
+            </label>
+          </div>
+        </div>
+      `;
+      group.appendChild(block);
+    });
+
+    wrap.appendChild(group);
+  });
+
+  document.getElementById('meta-date').value = new Date().toISOString().split('T')[0];
+  updateProgress();
+}
+
+function autoResize(ta) {
+  ta.style.height = 'auto';
+  ta.style.height = (ta.scrollHeight) + 'px';
+}
+
+function onInput(id, ta) {
+  autoResize(ta);
+  state[id].answer = ta.value;
+  const len = ta.value.trim().length;
+  const cc = document.getElementById('cc-' + id);
+  cc.textContent = len === 0 ? '0 caractère' : `${len} caractère${len > 1 ? 's' : ''}`;
+  cc.classList.toggle('active', len > 0);
+
+  // Auto-check if has content
+  if (len > 0 && !state[id].checked) {
+    // don't auto-check, let user decide
+  }
+  renderBlock(id);
+  updateProgress();
+}
+
+function toggleCheck(id) {
+  state[id].checked = !state[id].checked;
+  renderBlock(id);
+  updateProgress();
+}
+
+function renderBlock(id) {
+  const block = document.getElementById('block-' + id);
+  const dc = document.getElementById('dc-' + id);
+  const hasContent = state[id].answer.trim().length > 0;
+  const checked = state[id].checked;
+
+  block.classList.toggle('has-answer', checked || hasContent);
+  dc.classList.toggle('checked', checked);
+}
+
+function updateProgress() {
+  const total = Object.keys(state).length;
+  const filled = Object.values(state).filter(s => s.answer.trim().length > 0 || s.checked).length;
+  const pct = Math.round(filled / total * 100);
+
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+
+  const label = filled === 0
+    ? `0 question sur ${total} renseignée`
+    : filled === total
+    ? `✓ Toutes les questions sont renseignées`
+    : `${filled} question${filled > 1 ? 's' : ''} sur ${total} renseignée${filled > 1 ? 's' : ''}`;
+  document.getElementById('floatStatus').innerHTML = label;
+}
+
+function resetAll() {
+  if (!confirm('Réinitialiser toutes les réponses ?')) return;
+  Object.keys(state).forEach(id => {
+    state[id].answer = '';
+    state[id].checked = false;
+    const ta = document.getElementById('ta-' + id);
+    if (ta) { ta.value = ''; ta.style.height = 'auto'; }
+    renderBlock(id);
+    const cc = document.getElementById('cc-' + id);
+    if (cc) { cc.textContent = '0 caractère'; cc.classList.remove('active'); }
+  });
+  updateProgress();
+  showToast('Document réinitialisé');
+}
+
+function getMeta() {
+  return {
+    client: document.getElementById('meta-client').value,
+    date: document.getElementById('meta-date').value,
+    projet: document.getElementById('meta-projet').value,
+    adresse: document.getElementById('meta-adresse').value,
+  };
+}
+
+function exportJSON() {
+  const data = { meta: getMeta(), reponses: state, version: 1 };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  const meta = getMeta();
+  a.href = URL.createObjectURL(blob);
+  a.download = `cdc-${meta.client || 'client'}-${meta.date || 'date'}.json`.replace(/\s+/g, '-');
+  a.click();
+  showToast('Fichier sauvegardé');
+}
+
+function exportPDF() {
+  window.print();
+}
+
+function importTrigger() {
+  document.getElementById('importInput').click();
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.meta) {
+        document.getElementById('meta-client').value = data.meta.client || '';
+        document.getElementById('meta-date').value = data.meta.date || '';
+        document.getElementById('meta-projet').value = data.meta.projet || '';
+        document.getElementById('meta-adresse').value = data.meta.adresse || '';
+      }
+      if (data.reponses) {
+        Object.entries(data.reponses).forEach(([id, val]) => {
+          if (!state[id]) return;
+          state[id] = val;
+          const ta = document.getElementById('ta-' + id);
+          if (ta) {
+            ta.value = val.answer || '';
+            autoResize(ta);
+            const len = (val.answer || '').trim().length;
+            const cc = document.getElementById('cc-' + id);
+            if (cc) {
+              cc.textContent = len === 0 ? '0 caractère' : `${len} caractère${len > 1 ? 's' : ''}`;
+              cc.classList.toggle('active', len > 0);
+            }
+          }
+          renderBlock(id);
+        });
+      }
+      updateProgress();
+      showToast('Fichier chargé avec succès');
+    } catch(err) {
+      showToast('Erreur de lecture du fichier');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+buildForm();
+</script>
+</body>
+</html>
